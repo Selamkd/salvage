@@ -1,2 +1,50 @@
-
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-burgundy-50: #fbf3f5;
+  --color-burgundy-100: #f5e1e6;
+  --color-burgundy-200: #e9bfca;
+  --color-burgundy-300: #d78fa3;
+  --color-burgundy-400: #bd5775;
+  --color-burgundy-500: #9d3456;
+  --color-burgundy-600: #7f2342;
+  --color-burgundy-700: #6a1b37;
+  --color-burgundy-800: #561630;
+  --color-burgundy-900: #3f0f24;
+
+  --color-cream: #fbf8f2;
+  --color-sand: #efe7da;
+  --color-ink: #1e1517;
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-cream text-ink font-sans antialiased; }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold
+    transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy-600;
+}
+
+@utility btn-primary {
+  @apply btn bg-burgundy-700 text-white hover:bg-burgundy-800;
+}
+
+@utility btn-outline {
+  @apply btn border border-burgundy-700 text-burgundy-700 hover:bg-burgundy-50;
+}
+
+@utility btn-ghost {
+  @apply btn text-burgundy-700 hover:bg-burgundy-50;
+}
+
+@utility field {
+  @apply w-full rounded-2xl border border-sand bg-white px-4 py-3.5 text-base outline-none
+    transition placeholder:text-ink/40 focus:border-burgundy-600 focus:ring-4 focus:ring-burgundy-100;
+}

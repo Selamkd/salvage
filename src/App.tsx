@@ -1,22 +1,25 @@
-
-function App() {
+import { Route, Routes } from 'react-router-dom'
+import RequireAuth from './auth/RequireAuth'
+import Layout from './components/Layout'
+import Home from './pages/Home'
+import Login from './pages/Login'
+import Placeholder from './pages/Placeholder'
+import Profile from './pages/Profile'
+import './index.css'
+export default function App() {
   return (
-    <div className="min-h-screen bg-gray-950 flex items-center justify-center">
-      <div className="text-center">
-        <h1 className="text-5xl font-bold text-white">
-          Hello, Salvage!
-        </h1>
-
-        <p className="mt-4 text-gray-400">
-          start new project  
-        </p>
-
-        <button className="mt-6 rounded-lg bg-blue-600 px-6 py-3 text-white hover:bg-blue-700">
-          INIT
-        </button>
-      </div>
-    </div>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="login" element={<Login />} />
+        <Route path="browse" element={<Placeholder title="Browse" note="Listings feed with filters" />} />
+        <Route element={<RequireAuth />}>
+          <Route path="sell" element={<Placeholder title="Sell or swap" note="Create-listing form." />} />
+          <Route path="swaps" element={<Placeholder title="Your swaps" note="Swap offers will live here." />} />
+          <Route path="profile" element={<Profile />} />
+        </Route>
+        <Route path="*" element={<Placeholder title="Page not found" note="That page doesn’t exist." />} />
+      </Route>
+    </Routes>
   )
 }
-
-export default App
