@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import type { Listing } from '../lib/mock'
+import type { Listing } from '../lib/listings'
 import { HeartIcon, SwapIcon } from './Icons'
 
 const TINTS = ['bg-olive-100', 'bg-paper', 'bg-[#e9e4cf]', 'bg-olive-200/70']
@@ -26,11 +26,7 @@ export default function ListingCard({ item, index }: { item: Listing; index: num
           <p className="shrink-0 text-[15px] font-semibold text-olive-700">Br {item.price.toLocaleString()}</p>
         </div>
         <p className="text-xs text-ink/55">{[item.size && `Size ${item.size}`, item.area].filter(Boolean).join(' · ')}</p>
-        {item.swap && item.wants && (
-          <p className="mt-2 line-clamp-1 rounded-lg bg-marigold-soft px-2.5 py-1.5 text-xs text-olive-900">
-            <span className="font-semibold">Wants</span> {item.wants}
-          </p>
-        )}
+       
       </Link>
       <button
         type="button"
@@ -39,7 +35,7 @@ export default function ListingCard({ item, index }: { item: Listing; index: num
         aria-label={liked ? 'Remove from favourites' : 'Save to favourites'}
         className={`absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-cream/90 transition active:scale-90 ${liked ? 'text-olive-700' : 'text-olive-700/60'}`}
       >
-        <HeartIcon className="h-[18px] w-[18px]" filled={liked} />
+       
       </button>
     </article>
   )
